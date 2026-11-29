@@ -1,99 +1,236 @@
 <!DOCTYPE html>
-<html>
+<html lang="th">
 <head>
-    <title>Web Form</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แบบสอบถาม</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Tahoma, sans-serif;
+            background: linear-gradient(135deg, #ffe4ec, #f3e8ff);
+            margin: 0;
+            padding: 40px 15px;
+            color: #444;
+        }
+
+        h1 {
+            text-align: center;
+            color: #c65b87;
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #999;
+            margin-bottom: 30px;
+        }
+
+        hr {
+            border: 0;
+            border-top: 2px solid #f4c5d6;
+            margin-bottom: 25px;
+        }
+
+        form {
+            max-width: 650px;
+            margin: auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(190, 100, 140, 0.15);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        td {
+            padding: 12px 8px;
+            vertical-align: top;
+        }
+
+        .section {
+            color: #c65b87;
+            font-size: 18px;
+            padding-top: 15px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ead5df;
+            border-radius: 9px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        input[type="text"]:focus {
+            border-color: #df8caf;
+        }
+
+        select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ead5df;
+            border-radius: 9px;
+            background: #fffafd;
+        }
+
+        input[type="radio"],
+        input[type="checkbox"] {
+            accent-color: #d8759d;
+            cursor: pointer;
+        }
+
+        label {
+            display: inline-block;
+            margin: 5px 5px 5px 0;
+            cursor: pointer;
+        }
+
+        .choices {
+            line-height: 1.9;
+        }
+
+        .button-row {
+            text-align: center;
+            padding-top: 25px;
+        }
+
+        input[type="submit"] {
+            background: linear-gradient(135deg, #e88caf, #c76c99);
+            color: white;
+            border: none;
+            padding: 12px 45px;
+            border-radius: 30px;
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: 0 5px 12px rgba(200, 100, 150, 0.25);
+        }
+
+        input[type="submit"]:hover {
+            opacity: 0.85;
+        }
+
+        @media (max-width: 500px) {
+            form {
+                padding: 18px;
+            }
+
+            td {
+                padding: 9px 4px;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<h3 style="text-align: center;">แบบสอบถาม</h3>
+    <h1>แบบสอบถาม</h1>
 
-<hr>
+    <hr>
 
-<form>
-<table align="center" bgcolor="#F5E6D3" cellpadding="5">
+    <form>
+        <table align="center" style="background-color: #fff;">
 
-<tr>
-    <td colspan="2"><b>ข้อมูลผู้ตอบแบบสอบถาม</b></td>
-</tr>
+            <tr>
+                <td colspan="2" class="section">
+                    <b>ข้อมูลผู้ตอบแบบสอบถาม</b>
+                </td>
+            </tr>
 
-<tr>
-    <td><b>ชื่อ-นามสกุล</b></td>
-    <td><input type="text"></td>
-</tr>
+            <tr>
+                <td><b>ชื่อ-นามสกุล</b></td>
+                <td><input type="text" placeholder="กรอกชื่อ-นามสกุล"></td>
+            </tr>
 
-<tr>
-    <td><b>รหัสนักศึกษา</b></td>
-    <td><input type="text"></td>
-</tr>
+            <tr>
+                <td><b>รหัสนักศึกษา</b></td>
+                <td><input type="text" placeholder="กรอกรหัสนักศึกษา"></td>
+            </tr>
 
-<tr>
-    <td><b>เพศ</b></td>
-    <td>
-        <input type="radio" name="gender" checked> ชาย
-        <input type="radio" name="gender"> หญิง
-    </td>
-</tr>
+            <tr>
+                <td><b>เพศ</b></td>
+                <td class="choices">
+                    <label>
+                        <input type="radio" name="gender" checked> ชาย
+                    </label>
+                    <label>
+                        <input type="radio" name="gender"> หญิง
+                    </label>
+                </td>
+            </tr>
 
-<tr>
-    <td><b>สังกัดคณะ</b></td>
-    <td>
-        <select size="8">
-            <option>วิทยาศาสตร์</option>
-            <option>วิทยาการคอมพิวเตอร์</option>
-            <option>ครุศาสตร์</option>
-            <option>บริหารธุรกิจและการจัดการ</option>
-            <option>มนุษยศาสตร์</option>
-            <option>เกษตรศาสตร์</option>
-            <option>เทคโนโลยีอุตสาหกรรม</option>
-            <option>พยาบาลศาสตร์</option>
-        </select>
-    </td>
-</tr>
+            <tr>
+                <td><b>สังกัดคณะ</b></td>
+                <td>
+                    <select size="8">
+                        <option>วิทยาศาสตร์</option>
+                        <option>วิทยาการคอมพิวเตอร์</option>
+                        <option>ครุศาสตร์</option>
+                        <option>บริหารธุรกิจและการจัดการ</option>
+                        <option>มนุษยศาสตร์</option>
+                        <option>เกษตรศาสตร์</option>
+                        <option>เทคโนโลยีอุตสาหกรรม</option>
+                        <option>พยาบาลศาสตร์</option>
+                    </select>
+                </td>
+            </tr>
 
-<tr>
-    <td><b>แม่สีที่ชื่นชอบ</b></td>
-    <td>
-        <input type="checkbox"> สีแดง
-        <input type="checkbox"> สีเขียว
-        <input type="checkbox"> สีน้ำเงิน
-    </td>
-</tr>
+            <tr>
+                <td><b>แม่สีที่ชื่นชอบ</b></td>
+                <td class="choices">
+                    <label><input type="checkbox"> สีแดง</label>
+                    <label><input type="checkbox"> สีเขียว</label>
+                    <label><input type="checkbox"> สีน้ำเงิน</label>
+                </td>
+            </tr>
 
-<tr>
-    <td><b>ผลไม้ที่ชื่นชอบ</b></td>
-    <td>
-        <input type="checkbox"> มะม่วง
-        <input type="checkbox"> มังคุด
-        <input type="checkbox"> ทุเรียน
-        <br>
-        <input type="checkbox"> ลำไย
-        <input type="checkbox"> ฝรั่ง
-        <input type="checkbox"> แตงโม
-    </td>
-</tr>
+            <tr>
+                <td><b>ผลไม้ที่ชื่นชอบ</b></td>
+                <td class="choices">
+                    <label><input type="checkbox"> มะม่วง</label>
+                    <label><input type="checkbox"> มังคุด</label>
+                    <label><input type="checkbox"> ทุเรียน</label>
+                    <br>
+                    <label><input type="checkbox"> ลำไย</label>
+                    <label><input type="checkbox"> ฝรั่ง</label>
+                    <label><input type="checkbox"> แตงโม</label>
+                </td>
+            </tr>
 
-<tr>
-    <td><b>อาหารที่ชื่นชอบ</b></td>
-    <td>
-        <input type="checkbox"> ต้มยำกุ้ง
-        <input type="checkbox"> ไข่เจียวหมูสับ
-        <input type="checkbox"> แกงข่าไก่
-        <br>
-        <input type="checkbox"> แกงเขียวหวานไก่
-        <input type="checkbox"> ผัดไทย
-        <input type="checkbox"> ราดหน้าหมี่กรอบ
-    </td>
-</tr>
+            <tr>
+                <td><b>อาหารที่ชื่นชอบ</b></td>
+                <td class="choices">
+                    <label><input type="checkbox"> ต้มยำกุ้ง</label>
+                    <label><input type="checkbox"> ไข่เจียวหมูสับ</label>
+                    <label><input type="checkbox"> แกงข่าไก่</label>
+                    <br>
+                    <label><input type="checkbox"> แกงเขียวหวานไก่</label>
+                    <label><input type="checkbox"> ผัดไทย</label>
+                    <label><input type="checkbox"> ราดหน้าหมี่กรอบ</label>
+                </td>
+            </tr>
 
-<tr>
-    <td colspan="2" align="center">
-        <input type="submit" value="บันทึก">
-    </td>
-</tr>
+            <tr>
+                <td colspan="2" class="button-row">
+                    <input type="submit" value="บันทึกข้อมูล">
+                </td>
+            </tr>
 
-</table>
-</form>
+        </table>
+    </form>
 
 </body>
 </html>
